@@ -57,6 +57,8 @@ def CMPoints.IsCongruent (d : ℕ) : Prop :=
 No `sorry`, no `native_decide`; `#print axioms` on these theorems gives
 `[propext, Classical.choice, Quot.sound]`.
 
+A two-page account of the `C_5` result alone, with what is and is not new: [`C5.md`](C5.md).
+
 ## What is proved
 
 | Statement | Scope |
