@@ -78,6 +78,7 @@ A two-page account of the `C_5` result alone, with what is and is not new: [`C5.
 | `L'(C_5, 1) ≠ 0`: order of vanishing exactly one | `d = 5` |
 | `2.22 < L'(C_5, 1) < 2.23` (`deriv_curve_five_bounds`) | `d = 5` |
 | `C_5(ℚ) = ℤ P ⊕ C_5(ℚ)[2]` for a point `P` of infinite order | `d = 5` |
+| `y² = x³ − x` has exactly four rational points (`BSD.card_point_curve_one`) | `d = 1` |
 
 ## Status and caveats
 
@@ -113,6 +114,12 @@ A two-page account of the `C_5` result alone, with what is and is not new: [`C5.
   was last run end to end, from a fresh clone of this repository, on the version of 24 November
   (9,102 jobs), not on the current one. All runs were the
   author's; an independent rebuild is welcome.
+- **`y² = x³ − x`.** `Descent/CurveOne.lean` (29 November 2026) proves that this curve has exactly
+  four rational points: Fermat's theorem that 1 is not a congruent number. It was built with
+  Lean 4.33.1 on top of the Mathlib-only files it imports (`Descent/` and `InfiniteOrder`), not
+  as part of a full build of the library, and not with Lean 4.35. A single-file version was
+  submitted to Prove2Me for the card `LefebvreVariations.curve_y2_x3_sub_x_card_four`. The
+  corresponding lines added to `scripts/build.sh` have not been run.
 - **AI assistance.** The Lean code was written with Claude (Anthropic).
 
 ## Relation to other work
@@ -230,6 +237,7 @@ Checked on 22–25 November 2026; I may have missed something.
 | `ValueFive.lean` | `2.22 < L'(C_5, 1) < 2.23` |
 | `Descent/AddSubMap.lean`, `NaiveHeight.lean`, `TwoDescent.lean`, `SquareClass.lean`, `WeakMordellWeil.lean` | Mordell–Weil for `y² = (x−e₁)(x−e₂)(x−e₃)` over `ℚ` (Mathlib only) |
 | `Descent/RankAux.lean`, `LocalFive.lean`, `RankFive.lean` | `C_5(ℚ)/2C_5(ℚ)` has at most 8 elements; the generator |
+| `Descent/CurveOne.lean` | `y² = x³ − x` has exactly four rational points (Mathlib only) |
 | `BsdFive.lean` | `ranks_curve_five` |
 
 ## Building

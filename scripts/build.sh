@@ -16,6 +16,7 @@ import HeckeCM.BsdInstances
 import HeckeCM.FunctionalEqStrip
 import HeckeCM.BsdFive
 import HeckeCM.ValueFive
+import HeckeCM.Descent.CurveOne
 #print axioms CMPoints.entire_lseries_curveD_of_ne_zero
 #print axioms CMPoints.functional_equation_curveD_odd
 #print axioms CMPoints.functional_equation_curveD_two_mul
@@ -32,5 +33,6 @@ import HeckeCM.ValueFive
 #print axioms BSD.exists_generator_curve_five
 #print axioms CMPoints.ranks_curve_five
 #print axioms CMPoints.deriv_curve_five_bounds
+#print axioms BSD.card_point_curve_one
 EOF
 lake env lean AxiomCheck.lean
