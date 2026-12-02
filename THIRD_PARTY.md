@@ -1,6 +1,6 @@
 # Third-party code
 
-Four files in `HeckeCM/` contain code copied, with modifications, from three
+Five files in `HeckeCM/` contain code copied, with modifications, from three
 projects released under the Apache License 2.0. The licence text is in
 [`LICENSE`](LICENSE) (the same text is also at `LICENSE-APACHE-2.0`, the name
 the file headers refer to). None of them ships a `NOTICE` file (checked on
@@ -12,6 +12,7 @@ the file headers refer to). None of them ships a `NOTICE` file (checked on
 | `HeckeCM/CurveModel.lean` | Tau Ceti (`TauCetiProject/TauCeti`), `TauCeti/AlgebraicGeometry/EllipticCurve/`: `Affine/Formula/VariableChange.lean`, `PointCount.lean`, `IntegralModel.lean`, `MinimalModel/Basic.lean`, `CurveX3SubX.lean` | `b608709b` | the rest of the file |
 | `HeckeCM/JacobiQuartic.lean` | Tau Ceti, `TauCeti/NumberTheory/JacobiSum/Quartic.lean`, `NumberTheory/NumberField/Cyclotomic/Four/Basic.lean`, `NumberTheory/MulChar/Basic.lean` | `b608709b` | the three main theorems and their helper lemmas |
 | `HeckeCM/CurveLSeries.lean` | Tau Ceti, `TauCeti/AlgebraicGeometry/EllipticCurve/LFunction/Basic.lean` | `b608709b` | the two theorems `isMultiplicative_localEulerFactor` and `isMultiplicative_LFunction` |
+| `HeckeCM/WeakBsdStatement.lean` | Tau Ceti, `TauCeti/NumberTheory/LSeries/Continuation.lean` and `TauCeti/AlgebraicGeometry/EllipticCurve/BirchSwinnertonDyer/Statement.lean` | `fec2c299` | the two definitions `LSeries.IsContinuationOn` and `WeierstrassCurve.WeakBirchSwinnertonDyer`, copied as `WeakBSD.IsContinuationOn` and `WeakBSD.WeakBirchSwinnertonDyer` with their docstrings; fields, order and statements unchanged |
 | `HeckeCM/Places.lean` | `anthropics/fermats-last-theorem`, `P2M/Sol/S_ArtinL_Abelian_hasProd_primes_inv_eval_prod_placesOver.lean` | `6e837e75` | the lemmas `charOf`, `charOf_prime`, `natCast_mem_iff`, `under`, `under_eq_iff`, `liesOver_of_mem`, `finite_fibre` (private there) |
 
 Original copyright notices, reproduced at the top of those files:

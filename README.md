@@ -8,6 +8,16 @@ vanishes at `s = 1` when `d ≡ 5, 6, 7 (mod 8)` is squarefree. On the algebraic
 `C_d(ℚ)` is its 2-torsion, so `C_d` has a rational point of infinite order exactly when `d` is a
 congruent number. For `C_5 : y² = x³ − 25x` both ranks are proved to be one: `C_5(ℚ)` is
 `ℤ P ⊕ (2-torsion)`, and the L-series vanishes to order exactly one at `s = 1`.
+So `C_5` satisfies the weak Birch–Swinnerton-Dyer conjecture, in the statement that Tau Ceti
+adopted on 30 November 2026 (D. Loeffler's formulation):
+
+```lean
+theorem CMPoints.weakBirchSwinnertonDyer_curve_five :
+    WeakBSD.WeakBirchSwinnertonDyer (⟨0, 0, 0, -((5 : ℕ) : ℚ) ^ 2, 0⟩ : WeierstrassCurve ℚ)
+```
+
+where `WeakBSD.WeakBirchSwinnertonDyer` is a copy of Tau Ceti's
+`WeierstrassCurve.WeakBirchSwinnertonDyer` (see "Status and caveats").
 
 ```lean
 theorem CMPoints.ranks_curve_five :
@@ -79,6 +89,7 @@ A two-page account of the `C_5` result alone, with what is and is not new: [`C5.
 | `2.22 < L'(C_5, 1) < 2.23` (`deriv_curve_five_bounds`) | `d = 5` |
 | `C_5(ℚ) = ℤ P ⊕ C_5(ℚ)[2]` for a point `P` of infinite order | `d = 5` |
 | `y² = x³ − x` has exactly four rational points (`BSD.card_point_curve_one`) | `d = 1` |
+| The weak Birch–Swinnerton-Dyer conjecture in Tau Ceti's statement: a continuation exists, and every continuation on a connected open set containing `1` has order of vanishing `Module.finrank ℤ C_5(ℚ) = 1` | `d = 5` |
 
 ## Status and caveats
 
@@ -87,6 +98,14 @@ A two-page account of the `C_5` result alone, with what is and is not new: [`C5.
   addressed, `L'(C_5, 1)` is only located in the interval `(2.22, 2.23)`, and the
   generator `P` is not exhibited: the statement is an existence statement. For `d = 6, 7` only a
   point of infinite order and the vanishing of `L` at `s = 1` are proved.
+- **The weak BSD statement is Tau Ceti's, copied.** Tau Ceti states the conjecture in
+  `WeierstrassCurve.WeakBirchSwinnertonDyer` (commit `fec2c299`, Lean 4.37). This library is on
+  Lean 4.33.1, so `WeakBsdStatement.lean` copies that structure and `LSeries.IsContinuationOn`
+  into the namespace `WeakBSD`; the two copies were compared with the originals field by field
+  on 2 December 2026 and differ only in the namespace prefix. The theorem here is therefore about
+  the copy: it has not been checked against Tau Ceti itself, which would need this library on
+  Lean 4.37. `WeakBsdFive.lean`, `WeakBsdStatement.lean` and `FinrankGenerator.lean` were built
+  on 2 December 2026 as part of a full build of the library (9,112 jobs) with `#print axioms`.
 - **`L'(1) ≠ 0` is proved for `d = 5` only.** The reduction to an integral is general; the
   numerical step uses `a₁ = 1`, `a₂ = … = a₈ = 0` and `|aₙ| ≤ (7/6)n`, and has to be redone for
   another `d`. The numerical margin is `0.0186 < 0.0276`.
@@ -120,7 +139,8 @@ A two-page account of the `C_5` result alone, with what is and is not new: [`C5.
   as part of a full build of the library, and not with Lean 4.35. A single-file version was
   submitted to Prove2Me for the card `LefebvreVariations.curve_y2_x3_sub_x_card_four`. The
   corresponding lines added to `scripts/build.sh` have not been run.
-- **AI assistance.** The Lean code was written with Claude (Anthropic).
+- **AI assistance.** The Lean code was written with Claude (Anthropic). For `FinrankGenerator.lean`
+  the structure of the proof is by Kimi (Moonshot AI), completed with Claude.
 
 ## Relation to other work
 
